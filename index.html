@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Morakli · Curious things, built to play and learn</title>
-<meta name="description" content="Morakli makes playful software: Calcali, Nymbo, Plasmora and Lazotron.">
+<meta name="description" content="Morakli makes playful software: Calcali, Nymbo, Plasmora, Lazotron and Ajar.">
 <meta name="theme-color" content="#FFF6E9">
 <meta property="og:title" content="Morakli"><meta property="og:description" content="Curious things, built to play and learn."><meta property="og:url" content="https://morakli.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Lexend:wght@700&family=Lilita+One&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Lexend:wght@700&family=Lilita+One&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FFF6E9;color:#14141A;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
@@ -67,6 +67,13 @@ h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
 @keyframes morph{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-30px) scale(1.2)}66%{transform:translate(-50px,30px) scale(.85)}}
 .pla-logo{position:relative;display:flex;align-items:center;gap:16px;font:700 clamp(38px,5vw,56px) Comfortaa,sans-serif;letter-spacing:-.02em;color:#fff}
 .pla-logo img{width:1.5em;height:1.5em;border-radius:.34em;box-shadow:0 0 40px rgba(138,92,255,.5)}
+/* ajar */
+.k-ajar{background:linear-gradient(180deg,#2F8CFF 0%,#7CC0FF 60%,#CFEAFF 100%);overflow:hidden}
+.k-ajar::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-62%;height:95%;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#7ED957,#3FAE2E 50%,#257F1E)}
+.ajar-logo{position:relative;z-index:1;display:flex;align-items:center;gap:16px;font:800 clamp(48px,6vw,68px) Inter,"Segoe UI",sans-serif;letter-spacing:-.05em;color:#fff;text-shadow:0 4px 0 rgba(10,40,90,.2)}
+.ajar-logo img{width:1.4em;height:1.4em;border-radius:.3em;box-shadow:0 10px 24px rgba(10,40,90,.3)}
+.k-ajar .cloud{z-index:1}
+.card.wide{grid-column:1/-1}
 /* lazotron */
 .k-laz{background:#000}
 .laz{width:min(100%,440px);height:auto}
@@ -113,7 +120,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section id="work"><div class="w">
 <p class="kicker">The work</p>
-<h2>Four things, so far.</h2>
+<h2>Five things, so far.</h2>
 <div class="grid">
 
 <a class="card" href="/calcali">
@@ -148,6 +155,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <img class="laz" src="/lazotron/logo.svg" alt="Lazotron" width="944" height="128">
 </div>
 <div class="info"><p>A game of skill in a world of colors.</p><span class="tag live">Live</span></div>
+</a>
+
+<a class="card wide" href="/ajar">
+<div class="art k-ajar">
+<i class="cloud" style="top:26px;width:110px" aria-hidden="true"></i><i class="cloud" style="top:74px;width:70px;animation-delay:-11s" aria-hidden="true"></i>
+<div class="ajar-logo"><img src="/ajar/icon.webp" alt="" width="96" height="96">Ajar</div>
+</div>
+<div class="info"><p>Your Windows PC on your phone, made for touch.</p><span class="tag">Coming to Google Play</span></div>
 </a>
 
 </div></div></section>
