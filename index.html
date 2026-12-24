@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Morakli","url":"https://morakli.com/","logo":"https://morakli.com/apple-touch-icon.png","email":"hello@morakli.com"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Lexend:wght@700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Lexend:wght@700&family=Comfortaa:wght@700&family=Bricolage+Grotesque:opsz,wght@96,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FFF6E9;color:#14141A;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
@@ -71,11 +71,8 @@ h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
 .pla-logo{position:relative;display:flex;align-items:center;gap:16px;font:700 clamp(38px,5vw,56px) Comfortaa,sans-serif;letter-spacing:-.02em;color:#fff}
 .pla-logo img{width:1.5em;height:1.5em;border-radius:.34em;box-shadow:0 0 40px rgba(138,92,255,.5)}
 /* ajar */
-.k-ajar{background:linear-gradient(180deg,#2F8CFF 0%,#7CC0FF 60%,#CFEAFF 100%);overflow:hidden}
-.k-ajar::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-62%;height:95%;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#7ED957,#3FAE2E 50%,#257F1E)}
-.ajar-logo{position:relative;z-index:1;display:flex;align-items:center;gap:16px;font:800 clamp(48px,6vw,68px) Inter,"Segoe UI",sans-serif;letter-spacing:-.05em;color:#fff;text-shadow:0 4px 0 rgba(10,40,90,.2)}
-.ajar-logo img{width:1.4em;height:1.4em;border-radius:.3em;box-shadow:0 10px 24px rgba(10,40,90,.3)}
-.k-ajar .cloud{z-index:1}
+.k-ajar{background:#4a4cf0 url(/ajar/room.webp) center/cover}
+.ajar-logo{position:absolute;right:calc(50% + 12px);top:50%;transform:translateY(-54%);font:700 clamp(58px,17cqw,112px)/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.045em;color:#fff}
 .card.wide{grid-column:1/-1}
 /* lazotron */
 .k-laz{background:#000}
@@ -169,10 +166,9 @@ a:focus-visible{outline:3px solid #1E86DE;outline-offset:3px}
 
 <a class="card wide" href="/ajar">
 <div class="art k-ajar">
-<i class="cloud" style="top:16px;width:104px;height:22px" aria-hidden="true"></i><i class="cloud" style="top:36px;width:66px;height:18px;animation-delay:-11s" aria-hidden="true"></i>
-<div class="ajar-logo"><img src="/ajar/icon.webp" alt="" width="96" height="96">Ajar</div>
+<div class="ajar-logo">Ajar</div>
 </div>
-<div class="info"><p>Your Windows PC on your phone, made for touch.</p><span class="tag">Coming to Google Play</span></div>
+<div class="info"><p>Your Windows PC on your phone, made for touch.</p><span class="tag live">Live</span></div>
 </a>
 
 </div></div></section>
