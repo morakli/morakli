@@ -30,7 +30,7 @@ a{color:inherit}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
 .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding-top:34px;padding-bottom:76px}
 figure{margin:0}figure:nth-child(even){margin-top:44px}
 .phones img{display:block;width:100%;height:auto;border-radius:28px;background:#000;border:2px solid var(--n);box-shadow:0 0 26px var(--g)}
-figcaption{margin-top:18px;font-size:16px;line-height:1.5;color:#C2C2D0;text-wrap:pretty}
+figcaption{margin-top:18px;font-size:16px;line-height:1.5;color:#D2D2DE;text-wrap:pretty}figcaption,footer{text-shadow:0 0 4px #000,0 0 5px #000,0 0 8px #000,0 0 12px #000}
 figcaption b{display:block;font:20px/1.2 'Russo One',sans-serif;letter-spacing:.02em;font-weight:400;color:var(--n);margin-bottom:6px}
 .again{text-align:center;padding-bottom:72px}.again .btns{justify-content:center}
 footer{padding:24px 24px 44px;color:#9A9AAC;font-size:14px;text-align:center;position:relative;z-index:1}
@@ -73,7 +73,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
 <footer>Lazotron is made by <a href="/">Morakli</a> · <a href="/lazotron/privacy/">Privacy policy</a> · <a href="mailto:hello@morakli.com">hello@morakli.com</a></footer>
 <script>
 /* Pucks and striker drawn the same way as in the Lazotron game: tilted table, shiny white pucks, red striker with a white star */
-(()=>{const c=document.getElementById('tbl'),x=c.getContext('2d'),FY=.56,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,dots;
+(()=>{const c=document.getElementById('tbl'),hero=document.querySelector('.hero'),x=c.getContext('2d'),FY=.56,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,dots;
 const B=[{red:1,r:30,x:.2,y:.3,vx:170,vy:120,spin:0},{r:26,x:.7,y:.6,vx:-140,vy:90,spin:0,tr:[]},{r:26,x:.55,y:.15,vx:110,vy:-160,spin:0,tr:[]}];
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);dots=document.createElement('canvas');dots.width=c.width;dots.height=c.height;const d=dots.getContext('2d');d.setTransform(D,0,0,D,0,0);d.fillStyle='rgba(255,255,255,.05)';for(let yy=0,i=0;yy<H/FY+40;yy+=40,i++)for(let xx=(i%2?20:0);xx<W+40;xx+=40){d.beginPath();d.ellipse(xx,yy*FY,1.6,1.6*FY,0,0,6.2832);d.fill()}}size();addEventListener('resize',size);
 B.forEach(b=>{b.x*=W;b.y*=H/FY});
@@ -91,13 +91,13 @@ function puck(b){const R=b.r,px=b.x,yb=b.y*FY,T=R*.42,y=yb-T,ry=R*FY,red=b.red;
 function trail(b,t){if(!b.tr)return;for(const o of b.tr){const k=1-(t-o.t)/.55;if(k<=0)continue;const r=b.r*.6;x.fillStyle='rgba(230,242,255,'+(.12*k)+')';x.beginPath();x.ellipse(o.x,o.y*FY,r,r*FY,0,0,6.2832);x.fill()}}
 function holes(){x.drawImage(dots,0,0,W,H)}
 let last=performance.now();
-function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000,HY=H/FY;
+function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000,HY=H/FY,HB=Math.max(0,hero.getBoundingClientRect().bottom+6),room=H-HB>90;
  for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.spin+=dt*(Math.hypot(b.vx,b.vy)/b.r)*.25;
   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)}
-  if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}if(b.y>HY-b.r){b.y=HY-b.r;b.vy=-Math.abs(b.vy)}
+  const T=HB/FY+b.r*1.8;if(room&&b.y<T){b.y=T;b.vy=Math.abs(b.vy)}if(b.y>HY-b.r){b.y=HY-b.r;b.vy=-Math.abs(b.vy)}
   if(b.tr){b.tr.push({x:b.x,y:b.y,t});while(b.tr.length&&t-b.tr[0].t>.55)b.tr.shift()}}
  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d>0&&d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx;a.vy+=rv*ny;b.vx-=rv*nx;b.vy-=rv*ny}}}
- x.clearRect(0,0,W,H);holes();B.forEach(b=>trail(b,t));[...B].sort((a,b)=>a.y-b.y).forEach(puck);
+ x.clearRect(0,0,W,H);holes();if(room)B.forEach(b=>trail(b,t));if(room)[...B].sort((a,b)=>a.y-b.y).forEach(puck);
  if(!still)requestAnimationFrame(step)}
 requestAnimationFrame(step)})();
 </script>
