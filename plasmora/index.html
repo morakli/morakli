@@ -2,7 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plasmora · by Morakli</title><meta name="description" content="Plasmora is a set of interactive live wallpapers for Android by Morakli.">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://morakli.com/plasmora/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Morakli"><meta property="og:title" content="Plasmora"><meta property="og:description" content="Fully interactive artwork for your device. Touch it, tilt it, play with it."><meta property="og:url" content="https://morakli.com/plasmora/">
+<meta property="og:image" content="https://morakli.com/share/plasmora.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/plasmora/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -18,17 +21,20 @@ main{padding:50px 0 80px;text-align:center}
 .icon{display:block;width:120px;height:120px;margin:26px auto 0;border-radius:28px;box-shadow:0 0 60px rgba(138,92,255,.45)}
 h1{font:700 clamp(52px,10vw,96px)/1 Comfortaa,sans-serif;letter-spacing:-.03em;margin:22px 0 10px;background:linear-gradient(90deg,#FF3DCB,#8A5CFF,#22D8FF,#8A5CFF,#FF3DCB);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-.lead{font-size:clamp(18px,2.5vw,22px);max-width:30ch;margin:10px auto 42px;color:#D8D5F5}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;text-align:left;margin-bottom:44px}
+.lead{font-size:clamp(18px,2.5vw,22px);max-width:30ch;margin:10px auto 42px;color:#D8D5F5;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin-bottom:44px}
 .c{border-radius:22px;padding:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:border-color .3s,transform .3s}
 .c:hover{transform:translateY(-4px);border-color:rgba(201,168,255,.7)}
 .c b{display:block;font-size:19px;margin-bottom:6px}.c span{font-size:15px;color:#B9B6D6}
 .c:nth-child(1) b{color:#22D8FF}.c:nth-child(2) b{color:#A98BFF}.c:nth-child(3) b{color:#FF6AD8}
+.c b{text-wrap:balance}.c span{text-wrap:pretty}
+@media (max-width:680px){.cards{grid-template-columns:minmax(0,1fr)}}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#FF3DCB,#8A5CFF,#22D8FF);color:#fff;box-shadow:0 0 28px rgba(201,168,255,.45);transition:box-shadow .3s}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#FF6AD8,#A98BFF,#22D8FF);color:#0B0714;box-shadow:0 0 28px rgba(201,168,255,.45);transition:box-shadow .3s}
 .btn:hover{box-shadow:0 0 44px rgba(255,168,217,.7)}
 .btn.alt{background:transparent;color:#EDEBFF;border:1px solid rgba(255,255,255,.3);box-shadow:none}
-footer{padding:24px 0 44px;color:#8D8AA8;font-size:14px;text-align:center;position:relative;z-index:1}
+a:focus-visible{outline:3px solid #22D8FF;outline-offset:4px}
+footer{padding:24px 24px 44px;color:#A6A3C2;font-size:14px;text-align:center;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="plasma" aria-hidden="true">
@@ -47,7 +53,7 @@ footer{padding:24px 0 44px;color:#8D8AA8;font-size:14px;text-align:center;positi
 <div class="c"><b>Every screen</b><span>Phones, tablets and foldables, from Android 8 up.</span></div>
 <div class="c"><b>Nothing extra</b><span>No ads, no accounts, no tracking.</span></div>
 </div>
-<div class="btns"><a class="btn" href="/plasmora/privacy">Privacy policy</a><a class="btn alt" href="/">Back to Morakli</a></div>
+<div class="btns"><a class="btn" href="/">Back to Morakli</a></div>
 </div></main>
-<footer>Plasmora is made by <a href="/">Morakli</a> · <a href="mailto:hello@morakli.com">hello@morakli.com</a></footer>
+<footer>Plasmora is made by <a href="/">Morakli</a> · <a href="/plasmora/privacy/">Privacy policy</a> · <a href="/plasmora/terms/">Terms</a> · <a href="mailto:hello@morakli.com">hello@morakli.com</a></footer>
 </body></html>

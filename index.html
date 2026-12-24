@@ -3,10 +3,13 @@
 <title>Morakli · Curious things, built to play and learn</title>
 <meta name="description" content="Morakli makes playful software: Calcali, Nymbo, Plasmora, Lazotron and Ajar.">
 <meta name="theme-color" content="#FFF6E9">
-<meta property="og:title" content="Morakli"><meta property="og:description" content="Curious things, built to play and learn."><meta property="og:url" content="https://morakli.com/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://morakli.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Morakli"><meta property="og:title" content="Morakli"><meta property="og:description" content="Curious things, built to play and learn."><meta property="og:url" content="https://morakli.com/">
+<meta property="og:image" content="https://morakli.com/share/morakli.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Morakli","url":"https://morakli.com/","logo":"https://morakli.com/apple-touch-icon.png","email":"hello@morakli.com"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Lexend:wght@700&family=Lilita+One&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Lexend:wght@700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FFF6E9;color:#14141A;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:hidden}
@@ -23,30 +26,30 @@ header{position:relative;z-index:2;padding:20px 0}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:24px}
 .brand svg circle{animation:hop 2.4s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:50px 16px}
 @keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-14px)}90%{transform:translateY(2px)}}
-nav a{font-weight:600;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:#FF5A36}
+nav a{font-weight:600;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:#C8380F}
 /* hero */
-.hero{position:relative;padding:56px 0 32px;text-align:center}
-#work{padding-top:24px}
+.hero{position:relative;padding:44px 0 14px;text-align:center}
+#work{padding-top:12px}#work h2{margin-bottom:28px}
 .hero .w{position:relative;z-index:1}
-h1{font-size:clamp(46px,8.5vw,104px);line-height:.98;margin:0 auto 24px;max-width:13ch}
-.hl{display:inline-block;padding:0 .14em;border-radius:.18em;transform:rotate(-2deg)}
+h1{font-size:clamp(36px,calc(7.4vw + 13.4px),104px);line-height:1.15;margin:0 auto 22px;max-width:13ch}
+.hl{display:inline-block;line-height:1;padding:0 .14em .12em;border-radius:.18em;transform:rotate(-2deg)}.nb{white-space:nowrap}
 .hl.y{background:#FFD23F}.hl.b{background:#5BC0FF;transform:rotate(2deg)}.hl.p{background:#FF8FCF}
-.lead{font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:0 auto 36px;color:#3E3E47}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:0 auto 20px;color:#3E3E47;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;background:#14141A;color:#fff;border:3px solid #14141A;box-shadow:0 5px 0 #FF5A36;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #FF5A36}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #FF5A36}
 .btn.alt{background:#fff;color:#14141A;box-shadow:0 5px 0 #14141A}.btn.alt:hover{box-shadow:0 8px 0 #14141A}
 .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 /* work */
 section{padding:72px 0}
-.kicker{font:700 14px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF5A36;margin:0 0 8px}
+.kicker{font:700 14px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8380F;margin:0 0 8px}
 h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:24px}
-.card{position:relative;display:flex;flex-direction:column;min-height:400px;border-radius:28px;border:3px solid #14141A;box-shadow:0 8px 0 #14141A;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{container-type:inline-size;position:relative;display:flex;flex-direction:column;min-height:400px;border-radius:28px;border:3px solid #14141A;box-shadow:0 8px 0 #14141A;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 0 #14141A}
 .card:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
 .art{flex:1;display:grid;place-items:center;padding:28px;min-height:230px;position:relative}
-.info{padding:22px 26px 26px;background:#fff;border-top:3px solid #14141A;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.info p{margin:0;color:#3E3E47;font-size:16px;max-width:34ch}
+.info{padding:22px 26px 26px;background:#fff;border-top:3px solid #14141A;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:102px}
+.info p{margin:0;color:#3E3E47;font-size:16px;text-wrap:balance}
 .tag{flex:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid #14141A;background:#FFF6E9;white-space:nowrap}
 .tag.live{background:#B8F5C9}
 /* calcali */
@@ -76,23 +79,30 @@ h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
 .card.wide{grid-column:1/-1}
 /* lazotron */
 .k-laz{background:#000}
-.laz{width:min(100%,440px);height:auto}
-.k-laz{display:flex;align-items:center;justify-content:center;gap:16px}.lazi{width:72px;height:72px;border-radius:18px;flex:none}.k-laz .laz{width:min(calc(100% - 90px),360px)}
+.k-laz{display:flex;align-items:center;justify-content:center;gap:5px}.lazi{width:72px;height:72px;border-radius:18px;flex:none}.laz{width:min(calc(100% - 66px),384px);height:auto;margin-right:-11px}
 /* about */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
-.about p{font-size:19px;color:#3E3E47;margin:0 0 16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about p:not(.kicker){font-size:19px;color:#3E3E47;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .stat{background:#fff;border:3px solid #14141A;border-radius:22px;padding:22px;box-shadow:0 6px 0 #14141A}
 .stat b{display:block;font:700 40px/1 "Space Grotesk",sans-serif;margin-bottom:6px}
-.stat:nth-child(1) b{color:#FF5A36}.stat:nth-child(2) b{color:#2A9DF4}.stat:nth-child(3) b{color:#18B26B}.stat:nth-child(4) b{color:#A24BF0}
+.stat:nth-child(1) b{color:#FF5A36}.stat:nth-child(2) b{color:#1E86DE}.stat:nth-child(3) b{color:#0F9A5A}.stat:nth-child(4) b{color:#A24BF0}
 .stat span{font-size:15px;color:#55555E}
 /* contact */
 .contact{background:#14141A;color:#fff;border-radius:36px;padding:64px 32px;text-align:center;position:relative;overflow:hidden}
 .contact h2{margin-bottom:16px}.contact p{color:#C9C9D1;margin:0 0 32px;font-size:19px}
-.contact .btn{background:#FF5A36;border-color:#fff;box-shadow:0 5px 0 #fff}
+.contact .btn{background:#FF5A36;color:#14141A;font-size:19px;border-color:#fff;box-shadow:0 5px 0 #fff}
 footer{padding:40px 0 56px;color:#55555E;font-size:14px}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (max-width:560px){nav a{margin-left:12px}nav a.hide{display:none}.info{flex-direction:column;align-items:flex-start}}
+@container (max-width:470px){.info{flex-direction:column;align-items:flex-start;justify-content:center;min-height:128px}}
+a:focus-visible{outline:3px solid #1E86DE;outline-offset:3px}
+@media (max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){nav a{margin-left:12px}nav a.hide{display:none}
+.hero{padding:52px 0 44px}.stats{gap:12px}.stat{padding:18px 16px}.stat b{font-size:clamp(28px,8.6vw,40px)}
+/* confetti keeps clear of the words */
+.bit:nth-child(1){left:5%!important;top:84px!important}.bit:nth-child(3){left:86%!important;top:92px!important}
+.bit:nth-child(2){left:8%!important;top:auto!important;bottom:10px}.bit:nth-child(4){left:80%!important;top:auto!important;bottom:18px}
+.bit:nth-child(5){left:46%!important;top:auto!important;bottom:8px}.bit:nth-child(6),.bit:nth-child(7){display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -112,7 +122,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></header>
 
 <div class="hero"><div class="w">
-<h1>Curious things, built to <span class="hl y">play</span> and <span class="hl b">learn</span>.</h1>
+<h1>Curious things, built to <span class="hl y">play</span> <span class="nb">and <span class="hl b">learn</span>.</span></h1>
 <p class="lead">Morakli is a small studio that makes games, learning tools, and adds art to your digital world.</p>
 
 </div></div>
@@ -133,7 +143,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <a class="card" href="/nymbo">
 <div class="art k-nym">
-<i class="cloud" style="top:28px;width:90px" aria-hidden="true"></i><i class="cloud" style="top:70px;width:60px;animation-delay:-9s" aria-hidden="true"></i>
+<i class="cloud" style="top:16px;width:90px;height:22px" aria-hidden="true"></i><i class="cloud" style="top:38px;width:56px;height:16px;animation-delay:-9s" aria-hidden="true"></i>
 <img src="/nymbo/logo.svg" alt="Nymbo" width="560" height="216">
 </div>
 <div class="info"><p>Throw, destroy, capture the flag, win!</p><span class="tag live">Live</span></div>
@@ -152,14 +162,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <a class="card" href="/lazotron">
 <div class="art k-laz">
 <img class="lazi" src="/lazotron/icon.png" alt="" width="72" height="72">
-<img class="laz" src="/lazotron/logo.svg" alt="Lazotron" width="944" height="128">
+<img class="laz" src="/lazotron/logo.svg" alt="Lazotron" width="1004" height="188">
 </div>
 <div class="info"><p>A game of skill in a world of colors.</p><span class="tag live">Live</span></div>
 </a>
 
 <a class="card wide" href="/ajar">
 <div class="art k-ajar">
-<i class="cloud" style="top:26px;width:110px" aria-hidden="true"></i><i class="cloud" style="top:74px;width:70px;animation-delay:-11s" aria-hidden="true"></i>
+<i class="cloud" style="top:16px;width:104px;height:22px" aria-hidden="true"></i><i class="cloud" style="top:36px;width:66px;height:18px;animation-delay:-11s" aria-hidden="true"></i>
 <div class="ajar-logo"><img src="/ajar/icon.webp" alt="" width="96" height="96">Ajar</div>
 </div>
 <div class="info"><p>Your Windows PC on your phone, made for touch.</p><span class="tag">Coming to Google Play</span></div>
@@ -175,8 +185,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <p>Learn, have fun and play, all in one place.</p>
 </div>
 <div class="stats">
-<div class="stat"><b id="hrs">900+</b><span>hours since our first site went live</span></div>
-<div class="stat"><b>1,120</b><span>blocks in a Nymbo stage</span></div>
+<div class="stat"><b id="hrs">1,400+</b><span>hours since our first site went live</span></div>
+<div class="stat"><b>1,268</b><span>blocks in Nymbo’s Classic stage</span></div>
 <div class="stat"><b>∞</b><span>things to learn on Calcali</span></div>
 <div class="stat"><b>0</b><span>ads, anywhere</span></div>
 </div>
@@ -190,6 +200,6 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div>
 </div></section>
 
-<footer><div class="w"><span>© 2026 Morakli</span><span><a href="/calcali">Calcali</a> · <a href="/nymbo">Nymbo</a> · <a href="/plasmora">Plasmora</a> · <a href="/lazotron">Lazotron</a></span></div></footer>
+<footer><div class="w"><span>© 2026 Morakli</span><span><a href="/calcali">Calcali</a> · <a href="/nymbo">Nymbo</a> · <a href="/plasmora">Plasmora</a> · <a href="/lazotron">Lazotron</a> · <a href="/ajar">Ajar</a></span></div></footer>
 <script>(()=>{const t0=Date.parse("2026-10-24T00:00:00+03:00"),el=document.getElementById("hrs");const f=()=>{el.textContent=Math.floor((Date.now()-t0)/36e5).toLocaleString("en-US")};f();setInterval(f,60000)})()</script>
 </body></html>
