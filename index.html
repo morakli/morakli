@@ -75,8 +75,10 @@ h2{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 36px}
 .ajar-logo{position:absolute;right:calc(50% + 12px);top:50%;transform:translateY(-54%);font:700 clamp(58px,17cqw,112px)/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.045em;color:#fff}
 .card.wide{grid-column:1/-1}
 /* lazotron */
-.k-laz{background:#000}
-.k-laz{display:flex;align-items:center;justify-content:center;gap:5px}.lazi{width:72px;height:72px;border-radius:18px;flex:none}.laz{width:min(calc(100% - 66px),384px);height:auto;margin-right:-11px}
+/* the name lies on the table's white line, which runs on to the striker (it starts 35% in from the picture's right edge) */
+.k-laz{background:#3f5bf6 url(/lazotron/table.webp) right center/cover}
+.laz{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:calc(min(100cqw - 208px,64cqw) - 18px);height:auto}.laz.s{display:none}
+@container (max-width:479px){.k-laz{background-image:url(/lazotron/striker.webp);background-position:50% 14%}.laz.l{display:none}.laz.s{display:block;left:50%;top:16px;transform:translateX(-50%);width:min(90%,340px)}}
 /* about */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
 .about p:not(.kicker){font-size:19px;color:#3E3E47;margin:0 0 16px}
@@ -158,8 +160,8 @@ a:focus-visible{outline:3px solid #1E86DE;outline-offset:3px}
 
 <a class="card" href="/lazotron">
 <div class="art k-laz">
-<img class="lazi" src="/lazotron/icon.webp" alt="" width="72" height="72">
-<img class="laz" src="/lazotron/logo.svg" alt="Lazotron" width="1004" height="188">
+<img class="laz l" src="/lazotron/logo-line.svg" alt="Lazotron" width="902" height="188">
+<img class="laz s" src="/lazotron/logo.svg" alt="Lazotron" width="1004" height="188">
 </div>
 <div class="info"><p>A game of skill in a world of colors.</p><span class="tag live">Live</span></div>
 </a>
