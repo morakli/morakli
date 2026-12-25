@@ -32,12 +32,14 @@ figure{margin:0}
 .wall video{display:block;width:100%;height:100%;object-fit:cover}
 .wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 13px;text-align:left;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));text-shadow:0 1px 6px #000}
 @media (min-width:640px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:640px){.wall.two{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:1040px){.wall.two{gap:16px}.wall:not(.two){display:flex;height:560px}.wall:not(.two) figure{flex:1 1 0;aspect-ratio:auto;transition:flex .5s cubic-bezier(.2,.8,.2,1)}.wall:not(.two) figure:hover{flex:2.2 1 0}}
+.wall.new figure:first-child{grid-column:1/-1;aspect-ratio:4/5}.wall.new figure:first-child video{position:absolute;inset:0;object-position:50% 100%}
+@media (min-width:640px){.wall.new{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin-inline:auto}.wall.new figure:first-child{grid-area:1/1/3/3;aspect-ratio:auto}}
+@media (min-width:1040px){.wall.new{gap:16px}.wall:not(.new){display:flex;height:560px}.wall:not(.new) figure{flex:1 1 0;aspect-ratio:auto;transition:flex .5s cubic-bezier(.2,.8,.2,1)}.wall:not(.new) figure:hover{flex:2.2 1 0}}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin:26px 0 60px}
-.more img{display:block;width:100%;height:auto;aspect-ratio:300/533;border-radius:14px;background:#07070C;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+.more img,.more video{display:block;width:100%;height:auto;aspect-ratio:300/533;border-radius:14px;background:#07070C;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
+.more .big{grid-column:span 3}.more video{aspect-ratio:16/9;object-fit:cover}
 .more figcaption{font-size:13px;line-height:1.3;padding-top:8px;color:#CFCBFF}
-@media (min-width:640px){.more{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:640px){.more{grid-template-columns:repeat(7,minmax(0,1fr))}.more .big{display:flex;flex-direction:column}.more video{aspect-ratio:auto;flex:1 1 0;min-height:0}}
 @media (min-width:1040px){.more{gap:22px 16px}.more figcaption{font-size:14px}}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin-bottom:44px}
 .c{border-radius:22px;padding:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:border-color .3s,transform .3s}
@@ -66,50 +68,45 @@ footer{padding:24px 24px 44px;color:#A6A3C2;font-size:14px;text-align:center;pos
 <h1>Plasmora</h1>
 <p class="lead">Interactive live wallpapers for Android that you can touch, tilt and play with.</p>
 </div>
-<section class="wide"><h2>Just added</h2>
+<section class="wide"><h2>What’s new</h2>
 <p class="sub">Straight from the app. The white dot is a finger.</p>
-<div class="wall two">
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/cat.webp?2" width="432" height="768" aria-label="Cat wallpaper: the cat jumps after a finger"><source src="/plasmora/wall/cat.webm?2" type="video/webm"><source src="/plasmora/wall/cat.mp4?2" type="video/mp4"></video><figcaption>Cat</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/doodle-monsters.webp?2" width="432" height="768" aria-label="Doodle Monsters wallpaper: a drawn shape comes alive"><source src="/plasmora/wall/doodle-monsters.webm?2" type="video/webm"><source src="/plasmora/wall/doodle-monsters.mp4?2" type="video/mp4"></video><figcaption>Doodle Monsters</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/flashlight.webp?2" width="432" height="768" aria-label="Flashlight wallpaper: a light follows the finger through a dark room"><source src="/plasmora/wall/flashlight.webm?2" type="video/webm"><source src="/plasmora/wall/flashlight.mp4?2" type="video/mp4"></video><figcaption>Flashlight</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/pop-up-book.webp?2" width="432" height="768" aria-label="Pop-up Book wallpaper: a tap turns the page"><source src="/plasmora/wall/pop-up-book.webm?2" type="video/webm"><source src="/plasmora/wall/pop-up-book.mp4?2" type="video/mp4"></video><figcaption>Pop-up Book</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/apartment-block.webp?2" width="432" height="768" aria-label="Apartment Block wallpaper: a tap switches the lights"><source src="/plasmora/wall/apartment-block.webm?2" type="video/webm"><source src="/plasmora/wall/apartment-block.mp4?2" type="video/mp4"></video><figcaption>Apartment Block</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/liquid-metal.webp?2" width="432" height="768" aria-label="Liquid Metal wallpaper following a finger"><source src="/plasmora/wall/liquid-metal.webm?2" type="video/webm"><source src="/plasmora/wall/liquid-metal.mp4?2" type="video/mp4"></video><figcaption>Liquid Metal</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/dominoes.webp?2" width="432" height="768" aria-label="Dominoes wallpaper: the line falls"><source src="/plasmora/wall/dominoes.webm?2" type="video/webm"><source src="/plasmora/wall/dominoes.mp4?2" type="video/mp4"></video><figcaption>Dominoes</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/bonsai.webp?2" width="432" height="768" aria-label="Bonsai wallpaper: a tap waters the tree"><source src="/plasmora/wall/bonsai.webm?2" type="video/webm"><source src="/plasmora/wall/bonsai.mp4?2" type="video/mp4"></video><figcaption>Bonsai</figcaption></figure>
+<div class="wall new">
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/apartment-block.webp?3" width="648" height="1152" aria-label="Apartment Block wallpaper: a tap on a window switches its light on or off"><source src="/plasmora/wall/apartment-block.webm?3" type="video/webm"><source src="/plasmora/wall/apartment-block.mp4?3" type="video/mp4"></video><figcaption>Apartment Block</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/pop-up-book.webp?3" width="432" height="768" aria-label="Pop-up Book wallpaper: a tap turns the page and the world around the book changes with it"><source src="/plasmora/wall/pop-up-book.webm?3" type="video/webm"><source src="/plasmora/wall/pop-up-book.mp4?3" type="video/mp4"></video><figcaption>Pop-up Book</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/doodle-monsters.webp?3" width="432" height="768" aria-label="Doodle Monsters wallpaper: a drawn shape comes alive in a crayon land"><source src="/plasmora/wall/doodle-monsters.webm?3" type="video/webm"><source src="/plasmora/wall/doodle-monsters.mp4?3" type="video/mp4"></video><figcaption>Doodle Monsters</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/deep-space.webp?2" width="432" height="768" aria-label="Deep Space wallpaper: a tap flies on to the next place"><source src="/plasmora/wall/deep-space.webm?2" type="video/webm"><source src="/plasmora/wall/deep-space.mp4?2" type="video/mp4"></video><figcaption>Deep Space</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/liminal-halls.webp?2" width="432" height="768" aria-label="Liminal Halls wallpaper: a slow walk through endless empty rooms"><source src="/plasmora/wall/liminal-halls.webm?2" type="video/webm"><source src="/plasmora/wall/liminal-halls.mp4?2" type="video/mp4"></video><figcaption>Liminal Halls</figcaption></figure>
 </div>
 <h2>Made of light</h2>
 <p class="sub">They light up where you touch them.</p>
 <div class="wall">
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/light-grid.webp?2" width="432" height="768" aria-label="Light Grid wallpaper reacting to touch"><source src="/plasmora/wall/light-grid.webm?2" type="video/webm"><source src="/plasmora/wall/light-grid.mp4?2" type="video/mp4"></video><figcaption>Light Grid</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/signals.webp?2" width="432" height="768" aria-label="Signals wallpaper reacting to touch"><source src="/plasmora/wall/signals.webm?2" type="video/webm"><source src="/plasmora/wall/signals.mp4?2" type="video/mp4"></video><figcaption>Signals</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/black-glass.webp?2" width="432" height="768" aria-label="Black Glass wallpaper reacting to touch"><source src="/plasmora/wall/black-glass.webm?2" type="video/webm"><source src="/plasmora/wall/black-glass.mp4?2" type="video/mp4"></video><figcaption>Black Glass</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/neon-blocks.webp?2" width="432" height="768" aria-label="Neon Blocks wallpaper reacting to touch"><source src="/plasmora/wall/neon-blocks.webm?2" type="video/webm"><source src="/plasmora/wall/neon-blocks.mp4?2" type="video/mp4"></video><figcaption>Neon Blocks</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/hive.webp?2" width="432" height="768" aria-label="Hive wallpaper reacting to touch"><source src="/plasmora/wall/hive.webm?2" type="video/webm"><source src="/plasmora/wall/hive.mp4?2" type="video/mp4"></video><figcaption>Hive</figcaption></figure>
-<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/crystals.webp?2" width="432" height="768" aria-label="Crystals wallpaper reacting to touch"><source src="/plasmora/wall/crystals.webm?2" type="video/webm"><source src="/plasmora/wall/crystals.mp4?2" type="video/mp4"></video><figcaption>Crystals</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/light-grid.webp?3" width="432" height="768" aria-label="Light Grid wallpaper reacting to touch"><source src="/plasmora/wall/light-grid.webm?3" type="video/webm"><source src="/plasmora/wall/light-grid.mp4?3" type="video/mp4"></video><figcaption>Light Grid</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/signals.webp?3" width="432" height="768" aria-label="Signals wallpaper reacting to touch"><source src="/plasmora/wall/signals.webm?3" type="video/webm"><source src="/plasmora/wall/signals.mp4?3" type="video/mp4"></video><figcaption>Signals</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/black-glass.webp?3" width="432" height="768" aria-label="Black Glass wallpaper reacting to touch"><source src="/plasmora/wall/black-glass.webm?3" type="video/webm"><source src="/plasmora/wall/black-glass.mp4?3" type="video/mp4"></video><figcaption>Black Glass</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/neon-blocks.webp?3" width="432" height="768" aria-label="Neon Blocks wallpaper reacting to touch"><source src="/plasmora/wall/neon-blocks.webm?3" type="video/webm"><source src="/plasmora/wall/neon-blocks.mp4?3" type="video/mp4"></video><figcaption>Neon Blocks</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/hive.webp?3" width="432" height="768" aria-label="Hive wallpaper reacting to touch"><source src="/plasmora/wall/hive.webm?3" type="video/webm"><source src="/plasmora/wall/hive.mp4?3" type="video/mp4"></video><figcaption>Hive</figcaption></figure>
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/crystals.webp?3" width="432" height="768" aria-label="Crystals wallpaper reacting to touch"><source src="/plasmora/wall/crystals.webm?3" type="video/webm"><source src="/plasmora/wall/crystals.mp4?3" type="video/mp4"></video><figcaption>Crystals</figcaption></figure>
 </div>
 <h2>And plenty more</h2>
 <div class="more">
+<figure class="big"><video muted loop playsinline preload="none" poster="/plasmora/wall/koi-pond.webp?2" width="960" height="540" aria-label="Koi Pond wallpaper: fish swim below the lilies and a finger draws rings on the water"><source src="/plasmora/wall/koi-pond.webm?2" type="video/webm"><source src="/plasmora/wall/koi-pond.mp4?2" type="video/mp4"></video><figcaption>Koi Pond</figcaption></figure>
 <figure><img src="/plasmora/wall/microbes.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Microbes</figcaption></figure>
 <figure><img src="/plasmora/wall/coral-reef.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Coral Reef</figcaption></figure>
 <figure><img src="/plasmora/wall/toy-train-set.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Toy Train Set</figcaption></figure>
 <figure><img src="/plasmora/wall/santorini.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Santorini</figcaption></figure>
 <figure><img src="/plasmora/wall/neon-microbes.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Neon Microbes</figcaption></figure>
-<figure><img src="/plasmora/wall/koi-pond.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Koi Pond</figcaption></figure>
 <figure><img src="/plasmora/wall/paper-diorama.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Paper Diorama</figcaption></figure>
 <figure><img src="/plasmora/wall/jelly-blobs.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Jelly Blobs</figcaption></figure>
 <figure><img src="/plasmora/wall/campfire.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Campfire</figcaption></figure>
-<figure><img src="/plasmora/wall/road-map.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Road Map</figcaption></figure>
+<figure><img src="/plasmora/wall/road-map.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Road Map</figcaption></figure>
 <figure><img src="/plasmora/wall/bubble-wrap.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Bubble Wrap</figcaption></figure>
 <figure><img src="/plasmora/wall/lazotron-freeplay.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Lazotron Freeplay</figcaption></figure>
 <figure><img src="/plasmora/wall/pixel-weather.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Pixel Weather</figcaption></figure>
-<figure><img src="/plasmora/wall/tilt-maze.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Tilt Maze</figcaption></figure>
-<figure><img src="/plasmora/wall/deep-space.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Deep Space</figcaption></figure>
+<figure><img src="/plasmora/wall/tilt-maze.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Tilt Maze</figcaption></figure>
 <figure><img src="/plasmora/wall/fidget-spinner.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Fidget Spinner</figcaption></figure>
 <figure><img src="/plasmora/wall/mars.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Mars</figcaption></figure>
 <figure><img src="/plasmora/wall/rainy-window.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Rainy Window</figcaption></figure>
 <figure><img src="/plasmora/wall/color-cube.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Color Cube</figcaption></figure>
-<figure><img src="/plasmora/wall/liminal-halls.webp" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Liminal Halls</figcaption></figure>
 <figure><img src="/plasmora/wall/bouncing-logo.webp?2" alt="" width="300" height="533" loading="lazy" decoding="async"><figcaption>Bouncing Logo</figcaption></figure>
 </div></section>
 <div class="w">
@@ -123,7 +120,7 @@ footer{padding:24px 24px 44px;color:#A6A3C2;font-size:14px;text-align:center;pos
 <footer>Plasmora is made by <a href="/">Morakli</a> · <a href="/plasmora/privacy/">Privacy policy</a> · <a href="/plasmora/terms/">Terms</a> · <a href="mailto:hello@morakli.com">hello@morakli.com</a></footer>
 <script>
 /* the clips only load and play while they are on screen */
-(()=>{const v=document.querySelectorAll('.wall video');if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window))return;
+(()=>{const v=document.querySelectorAll('video');if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)||!('IntersectionObserver' in window))return;
 const o=new IntersectionObserver(l=>l.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.15});v.forEach(e=>o.observe(e))})()
 </script>
 </body></html>
