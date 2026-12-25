@@ -32,9 +32,10 @@ h2+.wall{margin-top:24px}
 .wall figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
 .wall video{display:block;width:100%;height:100%;object-fit:cover}
 .wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 13px;text-align:left;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));text-shadow:0 1px 6px #000}
+.wall small{display:block;font-weight:500;font-size:13px;line-height:1.35;color:#E3E0FA}
 @media (min-width:640px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.wall.new figure:first-child{grid-column:1/-1;aspect-ratio:4/5}.wall.new figure:first-child video{position:absolute;inset:0;object-position:50% 100%}
-@media (min-width:640px){.wall.new{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin-inline:auto}.wall.new figure:first-child{grid-area:1/1/3/3;aspect-ratio:auto}}
+.wall.new figure:nth-child(-n+2){grid-column:1/-1;aspect-ratio:4/5}.wall.new figure:nth-child(-n+2) video{position:absolute;inset:0}.wall.new figure:nth-child(2) video{object-position:50% 100%}
+@media (min-width:640px){.wall.new{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin-inline:auto}.wall.new figure:nth-child(-n+2){grid-column:span 2;aspect-ratio:9/15}}
 @media (min-width:1040px){.wall.new{gap:16px}.wall:not(.new){display:flex;height:560px}.wall:not(.new) figure{flex:1 1 0;aspect-ratio:auto;transition:flex .5s cubic-bezier(.2,.8,.2,1)}.wall:not(.new) figure:hover{flex:2.2 1 0}}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin:26px 0 60px}
 .more img,.more video{display:block;width:100%;height:auto;aspect-ratio:300/533;border-radius:14px;background:#07070C;outline:1px solid rgba(255,255,255,.16);outline-offset:-1px}
@@ -72,6 +73,7 @@ footer{padding:24px 24px 44px;color:#A6A3C2;font-size:14px;text-align:center;pos
 <section class="wide"><h2>What’s new</h2>
 <p class="sub">The white dot is a finger.</p>
 <div class="wall new">
+<figure><video muted loop playsinline preload="none" poster="/plasmora/wall/photo-wall.webp" width="648" height="1152" aria-label="Photo Wall wallpaper: photos in different layouts change one by one, and a tap brings the next photo"><source src="/plasmora/wall/photo-wall.webm" type="video/webm"><source src="/plasmora/wall/photo-wall.mp4" type="video/mp4"></video><figcaption>Photo Wall<small>Your own photos</small></figcaption></figure>
 <figure><video muted loop playsinline preload="none" poster="/plasmora/wall/apartment-block.webp?3" width="648" height="1152" aria-label="Apartment Block wallpaper: a tap on a window switches its light on or off"><source src="/plasmora/wall/apartment-block.webm?3" type="video/webm"><source src="/plasmora/wall/apartment-block.mp4?3" type="video/mp4"></video><figcaption>Apartment Block</figcaption></figure>
 <figure><video muted loop playsinline preload="none" poster="/plasmora/wall/pop-up-book.webp?3" width="432" height="768" aria-label="Pop-up Book wallpaper: a tap turns the page and the world around the book changes with it"><source src="/plasmora/wall/pop-up-book.webm?3" type="video/webm"><source src="/plasmora/wall/pop-up-book.mp4?3" type="video/mp4"></video><figcaption>Pop-up Book</figcaption></figure>
 <figure><video muted loop playsinline preload="none" poster="/plasmora/wall/doodle-monsters.webp?3" width="432" height="768" aria-label="Doodle Monsters wallpaper: a drawn shape comes alive in a crayon land"><source src="/plasmora/wall/doodle-monsters.webm?3" type="video/webm"><source src="/plasmora/wall/doodle-monsters.mp4?3" type="video/mp4"></video><figcaption>Doodle Monsters</figcaption></figure>
